@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuyển sinh Tiếng Trung Online</title>
+<style>
+:root{--bg:#F4EFE6;--card:#fff;--ink:#1B2A55;--mut:#7A6D5C;--pri:#2B4C9B;--line:#E7DFD0;--tint:#E6EDFA;--onp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162B;--card:#19213D;--ink:#E8ECF8;--mut:#9AA5C4;--pri:#6F94E8;--line:#2A3558;--tint:#222D52;--onp:#0E1530;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10162B;--card:#19213D;--ink:#E8ECF8;--mut:#9AA5C4;--pri:#6F94E8;--line:#2A3558;--tint:#222D52;--onp:#0E1530;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;font-weight:800}
+.sub{color:var(--mut);margin:8px 0 28px;font-size:17px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-weight:700;color:var(--mut)}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--pri);color:var(--onp);display:grid;place-items:center;font-size:20px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:.15s;display:block;text-align:left;width:100%;font:inherit;color:inherit}
+.card:hover,.card:focus-visible{border-color:var(--pri);transform:translateY(-2px);outline:none}
+.lv{display:inline-block;background:var(--pri);color:var(--onp);font-weight:800;font-size:13px;padding:3px 12px;border-radius:20px}
+.card h2{font-size:22px;margin:10px 0 12px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;font-size:15px}
+.meta b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.fee{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:20px;color:var(--pri)}
+.go{font-size:14px;font-weight:700}
+.back{background:none;border:0;color:var(--pri);font:700 15px inherit;cursor:pointer;margin-bottom:16px;padding:4px 0}
+.sec{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.sec h3{font-size:17px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.sec h3:before{content:"";width:5px;height:18px;background:var(--pri);border-radius:3px}
+ul{padding-left:20px}li{margin:4px 0}
+.les{display:grid;grid-template-columns:34px 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.les:first-of-type{border-top:0}
+.n{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--pri);font-weight:800;font-size:13px;display:grid;place-items:center}
+.zh{font-weight:700}.vi{color:var(--mut);font-size:14px}
+.price{background:var(--pri);color:var(--onp);border-radius:14px;padding:20px;margin-top:14px}
+.price b{font-size:28px;display:block}
+.cta{display:inline-block;margin-top:14px;background:var(--onp);color:var(--pri);font-weight:800;padding:12px 22px;border-radius:12px;text-decoration:none}
+.tbc{opacity:.85;font-style:italic}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const Z="0914358250";
+const QL=["Được giáo viên chấm chữa bài trực tiếp, kỹ lưỡng","Học chuẩn phát âm ngay từ đầu","Có video ghi lại buổi học để ôn tập","Cung cấp tài liệu học bổ trợ","Hỗ trợ bảo lưu trong quá trình học nếu học viên bị ốm, bệnh có lí do chính đáng","Lớp tối đa 8 học viên, đảm bảo chất lượng học và tăng cơ hội giao tiếp"];
+const GV=["NGUYỄN THU TRANG – NCS Thạc sỹ Đại học Tài chính Kinh tế Trung Ương","Đạt học bổng Chính phủ Trung Quốc, hệ Thạc sĩ tại Đại học Tài chính Kinh tế Trung Ương","Đạt học bổng CIS 1 năm tiếng tại Trường Đại học Thủ đô Bắc Kinh, Trung Quốc","Đạt học bổng CIS 1 kỳ tiếng tại Trường Đại học Hồ Bắc, Trung Quốc","Tốt nghiệp Khoa Tiếng Trung Thương mại, Trường Đại học Thương mại","Đạt HSK6, HSKK cao cấp","Có kinh nghiệm dạy học hơn 3 năm","Có kinh nghiệm biên – phiên dịch","Tác giả sách “Tiếng Trung GenZ”"];
+const T=(s)=>s.trim().split("\n").map(l=>l.split("|"));
+const C=[
+{id:"hsk1",lv:"Sơ cấp",name:"Sơ cấp HSK1 T034",kg:"22/12",lich:"Thứ 3, 5, 7 (21:00–22:30)",gt:"Giáo trình New HSK",buoi:26,fee:"2.600.000",
+vao:["Khoá học dành cho người mới bắt đầu hoàn toàn","Học viên mất gốc tiếng Trung, muốn học lại từ đầu"],
+ra:["Đạt chuẩn HSK1 khung mới (phiên bản 3.0)","Khoá học chú trọng nghe – nói – phản xạ ngôn ngữ tự nhiên","Cam kết đầu ra HSK1 nếu hoàn thành 80% nhiệm vụ buổi học"],
+tl:["Giáo trình NEW HSK1","Sách bài tập NEW HSK","Các tài liệu bổ trợ nghe – nói – đọc – viết","Đề thi HSK, HSKK"],
+nd:T(`AI小语，你好!|Xin chào, AI Tiểu Ngữ!
+我叫李文|Tôi tên là Lý Văn
+我是中国人|Tôi là người Trung Quốc
+我有两个孩子|Tôi có hai đứa con
+今天我休息|Hôm nay tôi nghỉ
+你的手机号是多少？|Số điện thoại của bạn là bao nhiêu?
+我晚上六点半下班|Tôi tan làm lúc 6 giờ rưỡi tối
+我爸爸也在医院工作|Bố tôi cũng làm việc ở bệnh viện
+我明天上午在学校学习|Sáng mai tôi học ở trường
+这儿的苹果真便宜！|Táo ở đây rẻ thật!
+我读大学呢|Tôi đang học đại học
+昨天下雪了|Hôm qua trời tuyết rơi
+请给我一杯茶|Cho tôi một tách trà
+我看了一个电影|Tôi đã xem một bộ phim
+大兴机场见！|Hẹn gặp ở sân bay Đại Hưng!`)},
+{id:"hsk4",lv:"Trung cấp",name:"Trung cấp HSK4 T035",kg:"22/12",lich:"Thứ 3, 5, 7 (19:15–20:45)",gt:"Giáo trình HSK Chuẩn",buoi:40,fee:"4.200.000",
+vao:["Đạt HSK3 2.0"],
+ra:["Đạt HSK4 2.0","Khoá học chú trọng nghe – nói – phản xạ ngôn ngữ tự nhiên","Cam kết đầu ra HSK4 nếu hoàn thành 80% nhiệm vụ buổi học"],
+tl:["Sách giáo khoa HSK Chuẩn","Sách bài tập HSK Chuẩn"],
+nd:T(`简单的爱情|Tình yêu giản dị
+真正的朋友|Người bạn thực sự
+经理对我印象不错|Giám đốc có ấn tượng tốt về tôi
+不要太着急赚钱|Đừng quá nóng lòng kiếm tiền
+只买对的，不买贵的|Chỉ mua thứ phù hợp, không mua thứ đắt tiền
+一分钱一分货|Tiền nào của nấy
+最好的医生是自己|Bác sĩ tốt nhất chính là bản thân mình
+生活中不缺少美|Cuộc sống không thiếu cái đẹp
+阳光总在风雨后|Ánh nắng luôn xuất hiện sau cơn mưa
+幸福的标准|Tiêu chuẩn của hạnh phúc
+读书好，读好书，好读书|Đọc sách là tốt, đọc sách hay, yêu thích đọc sách
+用心发现世界|Dùng trái tim khám phá thế giới
+喝着茶看京剧|Vừa uống trà vừa xem Kinh kịch
+保护地球母亲|Bảo vệ người mẹ Trái Đất
+教育孩子的艺术|Nghệ thuật giáo dục con cái
+生活可以更美好|Cuộc sống có thể tốt đẹp hơn
+人与自然|Con người và thiên nhiên
+科技与世界|Khoa học công nghệ và thế giới
+生活的味道|Hương vị cuộc sống
+路上的风景|Phong cảnh trên đường đi`)},
+{id:"hsk5",lv:"Cao cấp",name:"Cao cấp HSK5 – quyển thượng",kg:"20/12",lich:"Thứ 4, Chủ nhật (21:00–22:30)",gt:"Giáo trình HSK Chuẩn",buoi:38,tuan:2,fee:"4.500.000",
+vao:["Đạt HSK4 2.0"],
+ra:["Đạt HSK5","Khoá học chú trọng nghe – nói – phản xạ ngôn ngữ tự nhiên","Cam kết đầu ra HSK5 nếu hoàn thành 80% nhiệm vụ buổi học"],
+tl:["Sách giáo khoa HSK Chuẩn","Sách bài tập HSK Chuẩn"],
+nd:T(`爱的细节|Những chi tiết của tình yêu
+留串钥匙给父母|Để lại một chùm chìa khóa cho bố mẹ
+人生有选择，一切可改变|Cuộc đời có nhiều lựa chọn, mọi thứ đều có thể thay đổi
+子路背米|Tử Lộ cõng gạo
+济南的泉水|Suối nước ở Tế Nam
+除夕的由来|Nguồn gốc đêm giao thừa
+成语故事两则|Hai câu chuyện thành ngữ
+“朝三暮四”的古今义|Ý nghĩa xưa và nay của thành ngữ “Sáng ba chiều bốn”
+别样鲁迅|Một Lỗ Tấn rất khác
+争论的奇迹|Điều kỳ diệu của tranh luận
+闹钟的危害|Tác hại của đồng hồ báo thức
+海外用户玩儿微信|Người dùng nước ngoài sử dụng WeChat
+锯掉生活的“筐底”|Cắt bỏ “đáy giỏ” của cuộc sống
+北京的四合院|Tứ hợp viện ở Bắc Kinh
+纸上谈兵|Bàn chuyện quân sự trên giấy (chỉ giỏi lý thuyết)
+体重与节食|Cân nặng và việc ăn kiêng
+在最美好的时刻离开|Rời đi vào khoảnh khắc đẹp nhất
+抽象艺术美不美|Nghệ thuật trừu tượng có đẹp hay không?`)}];
+const app=document.getElementById("app"),L=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>",S=(t,b)=>`<div class="sec"><h3>${t}</h3>${b}</div>`;
+const M=(k,v)=>`<div><b>${k}</b>${v}</div>`,TBC="Đang cập nhật";
+function home(){app.innerHTML=`<div class="brand"><span class="logo">汉</span>Tiếng Trung Online</div><h1>Các lớp online đang tuyển sinh</h1><p class="sub">Chọn lớp để xem chi tiết lịch học, học phí và cách đăng ký.</p><div class="grid">`+C.map(c=>`<button class="card" data-id="${c.id}"><span class="lv">${c.lv}</span><h2>${c.name}</h2><div class="meta">${M("Khai giảng dự kiến",c.kg||TBC)}${M("Lịch học",c.lich||TBC)}${M("Giáo trình",c.gt||TBC)}${M("Số buổi",c.buoi||TBC)}</div><div class="fee"><span>${c.fee?c.fee+"đ":"Liên hệ Zalo"}</span><span class="go">Xem chi tiết →</span></div></button>`).join("")+`</div>`;
+app.querySelectorAll(".card").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id})}
+function detail(c){app.innerHTML=`<button class="back" id="b">← Tất cả các lớp</button><span class="lv">${c.lv}</span><h1 style="margin-top:8px">${c.name}</h1><p class="sub" style="margin-bottom:0">${c.kg?"Khai giảng dự kiến "+c.kg+" · "+c.lich:"Lịch khai giảng và lịch học đang được cập nhật"}</p>`
++S("Đầu vào",L(c.vao))+S("Chất lượng đầu ra",L(c.ra))+S("Tài liệu",L(c.tl))
++S("Nội dung khoá học",c.nd.map((r,i)=>`<div class="les"><span class="n">${i+1}</span><span class="zh">${r[0]}</span><span class="vi">${r[1]}</span></div>`).join(""))
++S("Quyền lợi học viên",L(QL))+S("Yêu cầu",L(["Làm bài tập đầy đủ"]))
++`<div class="price"><div>Học phí</div><b>${c.fee?c.fee+"đ":TBC}</b>${c.buoi?`<div>${c.buoi} buổi · 1.5 giờ/buổi · ${c.tuan||3} buổi/tuần</div>`:`<div class="tbc">Liên hệ Zalo để nhận lịch học và học phí</div>`}<a class="cta" href="https://zalo.me/${Z}" target="_blank" rel="noopener">Đăng ký qua Zalo ${Z}</a></div>`
++S("👩‍🏫 Đôi nét về giáo viên",L(GV));
+document.getElementById("b").onclick=()=>{location.hash=""}}
+function route(){const c=C.find(x=>x.id===location.hash.slice(1));c?detail(c):home();scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script></body></html>
